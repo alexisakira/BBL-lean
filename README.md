@@ -1,8 +1,8 @@
 # Lean proofs for "The Estimated Benhabib–Bisin–Luo Model Has No Stationary Wealth Distribution"
 
 Machine-checked proofs (Lean 4 + Mathlib) of the results in Alexis Akira Toda, "The Estimated
-Benhabib–Bisin–Luo Model Has No Stationary Wealth Distribution" (comment on Benhabib, Bisin,
-and Luo, 2019, *American Economic Review*): Lemma 2.1, Lemma 2.2, Theorem 1 and Theorem 2.
+Benhabib–Bisin–Luo Model Has No Stationary Wealth Distribution" (comment on [Benhabib, Bisin,
+and Luo, 2019, *American Economic Review*](https://doi.org/10.1257/aer.20151684)): Lemma 2.1, Lemma 2.2, Theorem 1 and Theorem 2.
 
 `PaperResults.lean` lists every result with the Lean theorems that prove it and checks that
 they use only the standard axioms. `ROADMAP.md` lists what is assumed and the modeling choices.
