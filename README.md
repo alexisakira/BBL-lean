@@ -6,6 +6,7 @@ and Luo, 2019, *American Economic Review*](https://doi.org/10.1257/aer.20151684)
 
 `PaperResults.lean` lists every result with the Lean theorems that prove it and checks that
 they use only the standard axioms. `ROADMAP.md` lists what is assumed and the modeling choices.
+`BBL_comment_numbers.py` reproduces every number quoted in the comment.
 
 ## Folder structure
 
@@ -24,6 +25,7 @@ they use only the standard axioms. `ROADMAP.md` lists what is assumed and the mo
 | `BBL/Relative.lean` | Aggregate wealth `W_n`, relative wealth `x_n`, top shares; Theorem 2 |
 | `ROADMAP.md` | Status of every result, hypotheses, and modeling choices |
 | `PaperResults.lean` | Lists each result with the Lean theorems that prove it, and checks their axioms |
+| `BBL_comment_numbers.py` | Python script that reproduces every number quoted in the comment (needs only NumPy) |
 | `.github/workflows/lean.yml` | CI: builds the project and runs `PaperResults.lean` on every push |
 
 ## How to build (Windows)
@@ -46,14 +48,27 @@ lake build
 lake env lean PaperResults.lean
 ```
 
+## Numbers in the comment
+
+`BBL_comment_numbers.py` reproduces every number quoted in the comment (Table 1, the footnotes
+on rounding, annualization and the consumption floor, the growth factors, and the other
+estimates) from inputs transcribed from Benhabib, Bisin, and Luo (2019) and its Online
+Appendix. It needs only NumPy:
+
+```
+python BBL_comment_numbers.py
+```
+
 ## Dependencies
 
-* Mathlib (tag v4.35.0).
+* Lean proofs: Mathlib (tag v4.35.0).
+* Python script: NumPy.
 
 ## Not formalized here
 
 * The existence, uniqueness and positivity of the solution of the life-cycle problem, and the
   continuity of the bequest function, which the paper calls standard. They enter as the
   hypotheses `IsBequestFunction` and measurability of `g` (see `ROADMAP.md`).
-* The numerical application in Section 3 (Table 1).
+* The numerical application in Section 3 (Table 1): those numbers are computed by
+  `BBL_comment_numbers.py`, not proved in Lean.
 * The remark after the proof of Theorem 2 (wealth at all ages).
