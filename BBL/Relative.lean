@@ -422,6 +422,78 @@ theorem meanWealth_bounds [IsProbabilityMeasure μ] (hz : IsMarkovChain μ ℱ E
     rw [div_mul_eq_mul_div, div_le_iff₀ (mul_pos hvmax (pow_pos hq m)), pow_add]
     nlinarith [pow_pos hq m, pow_pos hq k]
 
+/-- With a common lifetime `T`, `R` nonconstant implies `G = R^T` nonconstant. -/
+lemma G_ne_of_R_ne {T : ℕ} (hT : ∀ j, (E.L j).T = T) {i j : Z} (hR : (E.L i).R ≠ (E.L j).R) :
+    E.G i ≠ E.G j := by
+  intro h
+  have hT0 : T ≠ 0 := by have := (hE.life i).one_le_T; rw [hT i] at this; omega
+  simp only [G, LifeCycle.G, hT] at h
+  exact hR ((pow_left_inj₀ (hE.life i).R_pos.le (hE.life j).R_pos.le hT0).1 h)
+
+/-- **Theorem 2.** Suppose the conditions of Theorem 1 hold, `P` has positive diagonal entries,
+`G` is nonconstant and `E[a_0] < ∞`. Let `λ = ρ(P D)`. Then (i) `log W_n / n → log λ`,
+(ii) `log λ > ∑ ϖ log G`, (iii) `log a_n / n → ∑ ϖ log G` almost surely, (iv) `x_n → 0` almost
+surely, (v) `E[x_n] = 1` for every `n`, and (vi) for every `p ∈ (0, 1)` the wealth share of the
+richest fraction `p` converges to one. -/
+theorem theorem_2 [IsProbabilityMeasure μ] (hz : IsMarkovChain μ ℱ E.P z)
+    (ha₀m : Measurable[ℱ 0] a₀) (ha₀ : ∀ ω, 0 < a₀ ω) (ha₀i : Integrable a₀ μ)
+    (hdiag : ∀ i, 0 < E.P i i) {zs : Z} (hL : (E.L zs).Lc < (E.L zs).Y)
+    (hnc : ∃ i j, E.G i ≠ E.G j) {ϖ : Z → ℝ} (hϖ : IsStationaryDist E.P ϖ) :
+    Tendsto (fun n : ℕ => log (E.meanWealth μ a₀ z n) / n) atTop
+        (𝓝 (log (specRad (E.P * diagonal E.G)))) ∧
+      ∑ j, ϖ j * log (E.G j) < log (specRad (E.P * diagonal E.G)) ∧
+      (∀ᵐ ω ∂μ, Tendsto (fun n : ℕ => log (E.wealth a₀ z n ω) / n) atTop
+        (𝓝 (∑ j, ϖ j * log (E.G j)))) ∧
+      (∀ᵐ ω ∂μ, Tendsto (fun n => E.relWealth μ a₀ z n ω) atTop (𝓝 0)) ∧
+      (∀ n, ∫ ω, E.relWealth μ a₀ z n ω ∂μ = 1) ∧
+      ∀ p, 0 < p → p < 1 →
+        Tendsto (fun n => topShare μ (E.relWealth μ a₀ z n) p) atTop (𝓝 1) := by
+  obtain ⟨v, hv, heigv⟩ :=
+    exists_pos_eigenvector_mul_diagonal hE.nonneg hE.irreducible hE.G_pos
+  set lam := specRad (E.P * diagonal E.G)
+  have heig : ∀ i, ∑ j, E.P i j * (E.G j * v j) = lam * v i := by
+    intro i
+    have := congrFun heigv i
+    simp only [mulVec, dotProduct, mul_diagonal, Pi.smul_apply, smul_eq_mul] at this
+    rw [← this]
+    exact sum_congr rfl fun j _ => by ring
+  have hlam0 : 0 < lam := by
+    obtain ⟨i⟩ := ‹Nonempty Z›
+    have h1 : E.P i i * (E.G i * v i) ≤ lam * v i := by
+      rw [← heig i]
+      exact single_le_sum (f := fun j => E.P i j * (E.G j * v j))
+        (fun j _ => mul_nonneg (hE.nonneg i j) (mul_pos (hE.G_pos j) (hv j)).le) (mem_univ i)
+    have h2 : 0 < E.P i i * (E.G i * v i) := mul_pos (hdiag i) (mul_pos (hE.G_pos i) (hv i))
+    by_contra h
+    have : lam * v i ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (not_lt.1 h) (hv i).le
+    linarith
+  have hjensen := sum_log_lt_log_specRad hE.isStochastic hE.irreducible hdiag hE.G_pos hnc hϖ
+  have hlam1 : 1 < lam := by
+    by_contra h
+    have := Real.log_nonpos hlam0.le (not_lt.1 h)
+    linarith [hE.rate_pos hϖ]
+  obtain ⟨hint, hWpos, ⟨C, hC⟩, hlow⟩ :=
+    hE.meanWealth_bounds hz ha₀m ha₀ ha₀i (hdiag zs) hL hv hlam1 heig
+  have hW := tendsto_log_div_of_bounds hlam0 ⟨C, Eventually.of_forall hC⟩ hlow
+  have hrate := hE.tendsto_log_wealth_div hz ha₀m ha₀ (hdiag zs) hL hϖ
+  have hapos := hE.wealth_pos (z := z) ha₀
+  have hxlim : ∀ᵐ ω ∂μ, Tendsto (fun n => E.relWealth μ a₀ z n ω) atTop (𝓝 0) := by
+    filter_upwards [hrate] with ω hω
+    refine tendsto_zero_of_log_div (fun n => div_pos (hapos n ω) (hWpos n))
+      (sub_neg.2 hjensen) ((hω.sub hW).congr fun n => ?_)
+    simp only [relWealth]
+    rw [Real.log_div (hapos n ω).ne' (hWpos n).ne', sub_div]
+  have hx1 : ∀ n, ∫ ω, E.relWealth μ a₀ z n ω ∂μ = 1 := by
+    intro n
+    simp only [relWealth]
+    rw [integral_div]
+    exact div_self (hWpos n).ne'
+  refine ⟨hW, hjensen, hrate, hxlim, hx1, fun p hp _ => ?_⟩
+  exact tendsto_topShare
+    (fun n => ((hE.measurable_wealth hz ha₀m n).mono (ℱ.le n) le_rfl).div_const _)
+    (fun n => (hint n).div_const _) (fun n ω => (div_pos (hapos n ω) (hWpos n)).le) hx1
+    hxlim hp
+
 end Assumptions
 
 end Economy
