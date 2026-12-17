@@ -5,11 +5,11 @@ import BBL.LifeCycle
 
 For one type, with `G = R^T`, `Y`, `K`, `θ` as in `BBL.LifeCycle`:
 
-* `h a` is the unique solution of `h + K h^θ = G a + Y` (equation (5)). We define it as
+* `h a` is the unique solution of `h + K h^θ = G a + Y` (equation (4)). We define it as
   `φ⁻¹(G a + Y)` for the strictly increasing homeomorphism `φ(b) = b + K max(b,0)^θ` of `ℝ`,
   so `h` is continuous and monotone.
-* `Mbar = sup {a > 0 : (G - 1) a + Y ≤ K a^θ}` (equation (6)), with `sup ∅ = 0`.
-* `Lc = (1 - θ) K (θ K / (G - 1))^{θ/(1-θ)}` (equation (7)).
+* `Mbar = sup {a > 0 : (G - 1) a + Y ≤ K a^θ}` (equation (5)), with `sup ∅ = 0`.
+* `Lc = (1 - θ) K (θ K / (G - 1))^{θ/(1-θ)}` (equation (6)).
 
 ## Main results
 
@@ -28,7 +28,7 @@ open Real Filter Topology Finset
 
 namespace BBL
 
-/-- Weighted AM–GM in the form used for (7): `K a^θ ≤ c a + (1-θ) K (θK/c)^{θ/(1-θ)}`. -/
+/-- Weighted AM–GM in the form used for (6): `K a^θ ≤ c a + (1-θ) K (θK/c)^{θ/(1-θ)}`. -/
 noncomputable def youngConst (K c θ : ℝ) : ℝ := (1 - θ) * K * (θ * K / c) ^ (θ / (1 - θ))
 
 lemma youngConst_nonneg {K c θ : ℝ} (hK : 0 ≤ K) (hc : 0 < c) (hθ0 : 0 < θ) (hθ1 : θ < 1) :
@@ -100,7 +100,7 @@ variable {P : LifeCycle}
 /-- `φ(b) = b + K max(b, 0)^θ`. -/
 noncomputable def phi (P : LifeCycle) (b : ℝ) : ℝ := b + P.K * max b 0 ^ P.θ
 
-/-- The constant `L(z)` of (7). -/
+/-- The constant `L(z)` of (6). -/
 noncomputable def Lc (P : LifeCycle) : ℝ := youngConst P.K (P.G - 1) P.θ
 
 namespace Assumptions
@@ -133,7 +133,7 @@ lemma phi_surjective : Function.Surjective P.phi := by
 noncomputable def phiIso : ℝ ≃o ℝ :=
   StrictMono.orderIsoOfSurjective P.phi hP.phi_strictMono hP.phi_surjective
 
-/-- The function `h_z` of (5): the solution of `h + K h^θ = G a + Y`. -/
+/-- The function `h_z` of (4): the solution of `h + K h^θ = G a + Y`. -/
 noncomputable def h (a : ℝ) : ℝ := hP.phiIso.symm (P.G * a + P.Y)
 
 lemma phiIso_apply (b : ℝ) : hP.phiIso b = P.phi b := rfl
@@ -149,7 +149,7 @@ lemma h_pos {a : ℝ} (ha : 0 ≤ a) : 0 < hP.h a := by
   have := hP.G_pos; have := hP.Y_pos
   simp [phi, zero_rpow hP.θ_pos.ne']; nlinarith
 
-/-- `h` solves (5). -/
+/-- `h` solves (4). -/
 lemma h_spec {a : ℝ} (ha : 0 ≤ a) : hP.h a + P.K * hP.h a ^ P.θ = P.G * a + P.Y := by
   have hpos := hP.h_pos ha
   have := hP.phiIso.apply_symm_apply (P.G * a + P.Y)
@@ -157,7 +157,7 @@ lemma h_spec {a : ℝ} (ha : 0 ≤ a) : hP.h a + P.K * hP.h a ^ P.θ = P.G * a +
   rw [h] at hpos ⊢
   rwa [max_eq_left hpos.le] at this
 
-/-- If `b ≥ 0` satisfies the lower bound in (4), then `b ≥ h(a)`. -/
+/-- If `b ≥ 0` satisfies the lower bound in (3), then `b ≥ h(a)`. -/
 lemma h_le_of_bound {a b : ℝ} (hb : 0 ≤ b) (hlow : P.G * a + P.Y - P.K * b ^ P.θ ≤ b) :
     hP.h a ≤ b := by
   rw [h, OrderIso.symm_apply_le, phiIso_apply, phi, max_eq_left hb]
@@ -187,10 +187,10 @@ theorem lt_h_of_Lc_lt_Y (hL : P.Lc < P.Y) {a : ℝ} (ha : 0 ≤ a) : a < hP.h a 
 
 end Assumptions
 
-/-- The set in (6). -/
+/-- The set in (5). -/
 def lowSet (P : LifeCycle) : Set ℝ := {a | 0 < a ∧ (P.G - 1) * a + P.Y ≤ P.K * a ^ P.θ}
 
-/-- The threshold `M̄(z)` of (6). -/
+/-- The threshold `M̄(z)` of (5). -/
 noncomputable def Mbar (P : LifeCycle) : ℝ := sSup P.lowSet
 
 lemma Mbar_nonneg (P : LifeCycle) : 0 ≤ P.Mbar := Real.sSup_nonneg fun _ ha => ha.1.le

@@ -12,7 +12,7 @@ distribution is a probability measure `π` on `ℝ × Z` with `π{a ≤ 0} = 0` 
 ## Main results
 
 * `Assumptions.stationary_measure_U_eq_zero` (Lemma 2.2, second part): `π((M̄, ∞) × Z) = 0`.
-* `exists_uniform_lower` : under (8), there are `M` and `δ > 0` such that, from every state with
+* `exists_uniform_lower` : under (7), there are `M` and `δ > 0` such that, from every state with
   positive wealth, the chain is above `M̄` after `M` generations with probability at least `δ`.
   This is the "run of `N` draws of `z*`" argument of the proof of Theorem 1.
 * `not_isStationary` (Theorem 1, nonexistence): no stationary distribution exists.
@@ -142,7 +142,7 @@ lemma reach_le (zs : Z) {N : ℕ} (hN : E.Mbar < (hE.life zs).h^[N] 0) (ℓ : �
     rw [ENNReal.ofReal_mul (hE.nonneg z j), mul_assoc]
     exact mul_le_mul_right (ih (hE.g_pos ha j) j) _
 
-/-- Under (8), there are `M` and `δ > 0` such that `(T^M 1_U)(a, z) ≥ δ` for all `a > 0` and
+/-- Under (7), there are `M` and `δ > 0` such that `(T^M 1_U)(a, z) ≥ δ` for all `a > 0` and
 `z`: from every state, wealth exceeds `M̄` after `M` generations with probability at least `δ`. -/
 theorem exists_uniform_lower {zs : Z} (hdiag : 0 < E.P zs zs)
     (hL : (E.L zs).Lc < (E.L zs).Y) :
@@ -270,7 +270,7 @@ theorem stationary_measure_U_eq_zero {π : Measure (ℝ × Z)} (hπ : E.IsStatio
     exact h
   exact le_antisymm (ge_of_tendsto' hlim hUV) (zero_le)
 
-/-- **Theorem 1** (nonexistence): under (8) with `P(z*, z*) > 0`, the chain `(a_n, z_n)` has no
+/-- **Theorem 1** (nonexistence): under (7) with `P(z*, z*) > 0`, the chain `(a_n, z_n)` has no
 stationary distribution. -/
 theorem not_isStationary {zs : Z} (hdiag : 0 < E.P zs zs) (hL : (E.L zs).Lc < (E.L zs).Y)
     (π : Measure (ℝ × Z)) : ¬ E.IsStationary π := by

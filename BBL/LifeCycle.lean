@@ -26,7 +26,7 @@ in the paper's problem, so the results below apply to the paper's bequest functi
 
 ## Main results
 
-* `bequest_bounds` (Lemma 2.1, (4)): `R^T a + Y - K b^θ ≤ b ≤ R^T a + Y`.
+* `bequest_bounds` (Lemma 2.1, (3)): `R^T a + Y - K b^θ ≤ b ≤ R^T a + Y`.
 * `tendsto_bequest_div` (Lemma 2.1): `g(a)/a → R^T` as `a → ∞`.
 -/
 
@@ -122,7 +122,7 @@ def Y : ℝ := ∑ t ∈ range P.T, P.R ^ (P.T - 1 - t) * P.y t
 /-- `θ = μ / σ`. -/
 noncomputable def θ : ℝ := P.μ / P.σ
 
-/-- The constant `K` of (3). -/
+/-- The constant `K` of (2). -/
 noncomputable def K : ℝ := ∑ t ∈ range P.T, P.q t * (P.A * P.β ^ (P.T - 1 - t) * P.q t) ^ (-1 / P.σ)
 
 /-- Lifetime gross return `G = R^T`. -/
@@ -156,7 +156,7 @@ lemma K_pos : 0 < P.K := by
       (rpow_pos_of_pos (mul_pos (mul_pos hP.A_pos (pow_pos hP.β_pos _)) (hP.q_pos t)) _)
   · exact ⟨0, mem_range.mpr (by have := hP.one_le_T; omega)⟩
 
-/-- `K` agrees with the formula (3) of the paper. -/
+/-- `K` agrees with the formula (2) of the paper. -/
 lemma K_eq : P.K = P.A ^ (-1 / P.σ) *
     ∑ t ∈ range P.T, (P.β ^ (P.T - 1 - t)) ^ (-1 / P.σ) * P.q t ^ (1 - 1 / P.σ) := by
   rw [K, mul_sum]
@@ -341,7 +341,7 @@ lemma consumption_le (hP : P.Assumptions) {a : ℝ} (ha : 0 < a) {c : ℕ → �
     show -P.σ * (-1 / P.σ) = 1 by field_simp [hσ.ne'], rpow_one,
     show -P.μ * (-1 / P.σ) = P.θ by rw [θ]; field_simp [hσ.ne']] at h2
 
-/-- **Lemma 2.1**, the bounds (4): `R^T a + Y - K b^θ ≤ b ≤ R^T a + Y`. -/
+/-- **Lemma 2.1**, the bounds (3): `R^T a + Y - K b^θ ≤ b ≤ R^T a + Y`. -/
 theorem bequest_bounds (hP : P.Assumptions) {a : ℝ} (ha : 0 < a) {c : ℕ → ℝ}
     (hc : P.IsOptimal a c) :
     P.G * a + P.Y - P.K * P.bequest a c ^ P.θ ≤ P.bequest a c ∧
@@ -405,7 +405,7 @@ theorem tendsto_bequest_div (hP : P.Assumptions) {g : ℝ → ℝ} (hg : P.IsBeq
   rw [hgc]
   exact ⟨bequest_pos hP ha hc.1, bequest_bounds hP ha hc⟩
 
-/-- The bounds (4) for a bequest function. -/
+/-- The bounds (3) for a bequest function. -/
 theorem bequest_bounds' (hP : P.Assumptions) {g : ℝ → ℝ} (hg : P.IsBequestFunction g)
     {a : ℝ} (ha : 0 < a) :
     0 < g a ∧ P.G * a + P.Y - P.K * g a ^ P.θ ≤ g a ∧ g a ≤ P.G * a + P.Y := by

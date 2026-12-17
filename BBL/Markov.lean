@@ -15,7 +15,7 @@ random variable, and `a_{n+1} = g(a_n, z_{n+1})` (`Economy.wealth`).
   `F`.
 * `lintegral_mul_trans_iterate`: `E[X f(a_{n+k}, z_{n+k})] = E[X (T^k f)(a_n, z_n)]` for
   `ℱ_n`-measurable `X ≥ 0`.
-* `Assumptions.tendsto_wealth_ae` (Theorem 1): under (8), `a_n → ∞` almost surely.
+* `Assumptions.tendsto_wealth_ae` (Theorem 1): under (7), `a_n → ∞` almost surely.
 
 The paper waits for a run of `N` draws of `z*`. Here the probability of staying below `M̄`
 shrinks by the factor `1 - δ` every `M` generations, where `δ` comes from
@@ -192,7 +192,7 @@ lemma lintegral_mul_trans_iterate (hz : IsMarkovChain μ ℱ E.P z) (ha₀ : Mea
       (hX.mono (ℱ.mono (Nat.le_add_right n k)) le_rfl) hf, ih (hE.measurable_trans hf),
       Function.iterate_succ_apply]
 
-/-- **Theorem 1** (divergence): under (8) with `P(z*, z*) > 0`, `a_n → ∞` almost surely, from
+/-- **Theorem 1** (divergence): under (7) with `P(z*, z*) > 0`, `a_n → ∞` almost surely, from
 every positive `ℱ_0`-measurable initial wealth and every initial type. -/
 theorem tendsto_wealth_ae [IsProbabilityMeasure μ] (hz : IsMarkovChain μ ℱ E.P z)
     (ha₀m : Measurable[ℱ 0] a₀) (ha₀ : ∀ ω, 0 < a₀ ω) {zs : Z} (hdiag : 0 < E.P zs zs)

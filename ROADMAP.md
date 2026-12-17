@@ -7,17 +7,17 @@ Lean 4 (v4.35.0) + Mathlib (v4.35.0). "Done" means proved with no `sorry`, and
 
 | Result | Lean | Status |
 |---|---|---|
-| (3), formula for `K` | `LifeCycle.Assumptions.K_eq` | Done |
-| Lemma 2.1, (4) | `LifeCycle.bequest_bounds`, `LifeCycle.bequest_bounds'` | Done (first-order inequality by a one-sided perturbation, `LifeCycle.foc`) |
+| (2), formula for `K` | `LifeCycle.Assumptions.K_eq` | Done |
+| Lemma 2.1, (3) | `LifeCycle.bequest_bounds`, `LifeCycle.bequest_bounds'` | Done (first-order inequality by a one-sided perturbation, `LifeCycle.foc`) |
 | Lemma 2.1, `g(a)/a → R^T` | `LifeCycle.tendsto_bequest_div` | Done |
-| (5), `h_z`, and `g ≥ h_z` | `LifeCycle.Assumptions.h_spec`, `le_bequest` | Done (`h_z` is the inverse of the order isomorphism `b ↦ b + K max(b, 0)^θ`) |
-| (6), `a > M̄ ⇒ h_z(a) > a` | `LifeCycle.Assumptions.lt_h_of_Mbar_lt` | Done |
-| (7), `Y > L ⇒ h_z(a) > a` for `a ≥ 0` | `LifeCycle.Assumptions.lt_h_of_Lc_lt_Y`, `young_bound` | Done (weighted AM–GM) |
+| (4), `h_z`, and `g ≥ h_z` | `LifeCycle.Assumptions.h_spec`, `le_bequest` | Done (`h_z` is the inverse of the order isomorphism `b ↦ b + K max(b, 0)^θ`) |
+| (5), `a > M̄ ⇒ h_z(a) > a` | `LifeCycle.Assumptions.lt_h_of_Mbar_lt` | Done |
+| (6), `Y > L ⇒ h_z(a) > a` for `a ≥ 0` | `LifeCycle.Assumptions.lt_h_of_Lc_lt_Y`, `young_bound` | Done (weighted AM–GM) |
 | Lemma 2.2, first part | `Economy.Assumptions.explosive` | Done |
 | Lemma 2.2, second part | `Economy.Assumptions.stationary_measure_U_eq_zero` | Done |
 | Theorem 1, `a_n → ∞` a.s. | `Economy.Assumptions.tendsto_wealth_ae` | Done |
 | Theorem 1, no stationary distribution | `Economy.Assumptions.not_isStationary` | Done |
-| Theorem 1, (9) | `Economy.Assumptions.tendsto_log_wealth_div`, `rate_pos`, `Economy.rate_eq_of_common_T` | Done |
+| Theorem 1, (8) | `Economy.Assumptions.tendsto_log_wealth_div`, `rate_pos`, `Economy.rate_eq_of_common_T` | Done |
 | Theorem 1 | `Economy.Assumptions.theorem_1` | Done |
 | Stationary distribution of `P`, ergodic theorem | `IsStochastic.exists_stationaryDist`, `IsStationaryDist.unique`, `tendsto_birkhoff` | Done (not in Mathlib) |
 | Theorem 2, `log λ > ∑ ϖ log G` | `sum_log_lt_log_specRad` | Done |
@@ -42,7 +42,7 @@ These are the only assumptions beyond the paper's stated ones. They are fields o
 1. **Periods** are indexed `t = 0, …, T - 1` (period `t + 1` in the paper).
 2. **Timing**: any `d` with `0 < d ≤ R`, which includes the paper's `d = 1` and `d = R`.
 3. **Types**: each type has its own life-cycle problem (`T`, `R`, `d`, `y`, `β`, `σ`, `μ`, `A`).
-   With a common `T`, (9) takes the paper's form `T ∑ ϖ log R` (`Economy.rate_eq_of_common_T`),
+   With a common `T`, (8) takes the paper's form `T ∑ ϖ log R` (`Economy.rate_eq_of_common_T`),
    and `R` nonconstant implies `G = R^T` nonconstant (`Economy.Assumptions.G_ne_of_R_ne`).
    Theorem 2 is stated with `G` nonconstant.
 4. **Probability space**: types `z_n` form a Markov chain with transition matrix `P` adapted to

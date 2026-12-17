@@ -55,7 +55,7 @@ structure Assumptions : Prop where
 /-- Lifetime gross return `G(z) = R(z)^T`. -/
 def G (z : Z) : ℝ := (E.L z).G
 
-/-- The threshold `M̄ = max_z M̄(z)` of (6). -/
+/-- The threshold `M̄ = max_z M̄(z)` of (5). -/
 noncomputable def Mbar : ℝ := univ.sup' univ_nonempty fun z => (E.L z).Mbar
 
 lemma le_Mbar (z : Z) : (E.L z).Mbar ≤ E.Mbar := le_sup' (fun z => (E.L z).Mbar) (mem_univ z)
@@ -132,7 +132,7 @@ theorem explosive {a : ℕ → ℝ} {zs : ℕ → Z} (hrec : ∀ n, a (n + 1) = 
 lemma Mbar_lt_g {a : ℝ} (ha : E.Mbar < a) (z : Z) : E.Mbar < E.g a z :=
   lt_trans ha (hE.lt_g ha z)
 
-/-- Under (8), `h_{z*}^N(0) > M̄` for some `N`. -/
+/-- Under (7), `h_{z*}^N(0) > M̄` for some `N`. -/
 theorem exists_iterate_gt_Mbar {zs : Z} (hL : (E.L zs).Lc < (E.L zs).Y) :
     ∃ N, E.Mbar < (hE.life zs).h^[N] 0 := by
   obtain ⟨-, hiter⟩ := tendsto_iterate_atTop (hE.life zs).h_continuous (x₀ := 0)

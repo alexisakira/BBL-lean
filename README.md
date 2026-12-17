@@ -11,7 +11,7 @@ they use only the standard axioms. `ROADMAP.md` lists what is assumed and the mo
 
 | File | Content |
 |---|---|
-| `BBL/LifeCycle.lean` | The life-cycle problem; first-order inequality; Lemma 2.1 (bounds (4) and `g(a)/a → R^T`) |
+| `BBL/LifeCycle.lean` | The life-cycle problem; first-order inequality; Lemma 2.1 (bounds (3) and `g(a)/a → R^T`) |
 | `BBL/Explosive.lean` | `h_z`, `M̄(z)`, `L(z)`; `a > M̄ ⇒ h(a) > a`; `Y > L ⇒ h(a) > a` for all `a ≥ 0` |
 | `BBL/Dynamics.lean` | The economy (types, bequest function, transition matrix); Lemma 2.2, pathwise part |
 | `BBL/Stationary.lean` | Stationary distributions of `(a_n, z_n)`; Lemma 2.2, support part; nonexistence (Theorem 1) |
@@ -19,7 +19,7 @@ they use only the standard axioms. `ROADMAP.md` lists what is assumed and the mo
 | `BBL/PerronFrobenius.lean` | Spectral radius and the Perron–Frobenius theorem (from bubble-necessity-lean; not in Mathlib) |
 | `BBL/FiniteChain.lean` | Stationary distribution of an irreducible stochastic matrix (existence, uniqueness, positivity); Poisson equation |
 | `BBL/Ergodic.lean` | Strong law for bounded martingale differences; ergodic theorem for finite irreducible chains (not in Mathlib) |
-| `BBL/GrowthRate.lean` | Growth rate (9) and Theorem 1 in one statement |
+| `BBL/GrowthRate.lean` | Growth rate (8) and Theorem 1 in one statement |
 | `BBL/Spectral.lean` | `PDv = λv` with `v ≫ 0`; strict Jensen step `log λ > ∑ ϖ log G` |
 | `BBL/Relative.lean` | Aggregate wealth `W_n`, relative wealth `x_n`, top shares; Theorem 2 |
 | `ROADMAP.md` | Status of every result, hypotheses, and modeling choices |

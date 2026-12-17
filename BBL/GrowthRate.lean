@@ -3,7 +3,7 @@ import BBL.Ergodic
 /-!
 # Theorem 1
 
-* `Economy.Assumptions.tendsto_log_wealth_div` ((9)): `log a_n / n → ∑_z ϖ(z) log G(z)` almost
+* `Economy.Assumptions.tendsto_log_wealth_div` ((8)): `log a_n / n → ∑_z ϖ(z) log G(z)` almost
   surely, where `G(z) = R(z)^{T(z)}`.
 * `Economy.Assumptions.rate_pos`: the limit is positive.
 * `Economy.rate_eq_of_common_T`: with a common lifetime `T`, the limit is `T ∑_z ϖ(z) log R(z)`.
@@ -24,7 +24,7 @@ variable {Z : Type*} [Fintype Z] [DecidableEq Z] [MeasurableSpace Z] [DiscreteMe
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {ℱ : Filtration ℕ mΩ}
   {z : ℕ → Ω → Z} {a₀ : Ω → ℝ}
 
-/-- With a common lifetime `T`, `∑ ϖ log G = T ∑ ϖ log R`, the form of (9) in the paper. -/
+/-- With a common lifetime `T`, `∑ ϖ log G = T ∑ ϖ log R`, the form of (8) in the paper. -/
 lemma rate_eq_of_common_T {T : ℕ} (hT : ∀ j, (E.L j).T = T) (ϖ : Z → ℝ) :
     ∑ j, ϖ j * log (E.G j) = T * ∑ j, ϖ j * log (E.L j).R := by
   rw [mul_sum]
@@ -60,7 +60,7 @@ lemma eventually_abs_log_sub {ε : ℝ} (hε : 0 < ε) :
   rw [← Real.log_div (hE.g_pos ha0 j).ne' ha0.ne']
   exact ha j
 
-/-- **Theorem 1**, (9): `log a_n / n → ∑_z ϖ(z) log G(z)` almost surely. -/
+/-- **Theorem 1**, (8): `log a_n / n → ∑_z ϖ(z) log G(z)` almost surely. -/
 theorem tendsto_log_wealth_div [IsProbabilityMeasure μ] (hz : IsMarkovChain μ ℱ E.P z)
     (ha₀m : Measurable[ℱ 0] a₀) (ha₀ : ∀ ω, 0 < a₀ ω) {zs : Z} (hdiag : 0 < E.P zs zs)
     (hL : (E.L zs).Lc < (E.L zs).Y) {ϖ : Z → ℝ} (hϖ : IsStationaryDist E.P ϖ) :
@@ -91,7 +91,7 @@ theorem tendsto_log_wealth_div [IsProbabilityMeasure μ] (hz : IsMarkovChain μ 
   rw [hsum n]
   ring
 
-/-- **Theorem 1**: under (8) with `P(z*, z*) > 0`, (i) `a_n → ∞` almost surely, (ii) there is no
+/-- **Theorem 1**: under (7) with `P(z*, z*) > 0`, (i) `a_n → ∞` almost surely, (ii) there is no
 stationary distribution, and (iii) `log a_n / n → ∑_z ϖ(z) log G(z) > 0` almost surely. -/
 theorem theorem_1 [IsProbabilityMeasure μ] (hz : IsMarkovChain μ ℱ E.P z)
     (ha₀m : Measurable[ℱ 0] a₀) (ha₀ : ∀ ω, 0 < a₀ ω) {zs : Z} (hdiag : 0 < E.P zs zs)
