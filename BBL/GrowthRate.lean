@@ -7,7 +7,8 @@ import BBL.Ergodic
   surely, where `G(z) = R(z)^{T(z)}`.
 * `Economy.Assumptions.rate_pos`: the limit is positive.
 * `Economy.rate_eq_of_common_T`: with a common lifetime `T`, the limit is `T ∑_z ϖ(z) log R(z)`.
-* `Economy.Assumptions.theorem_1`: Theorem 1 in one statement.
+* `Economy.Assumptions.theorem_1`: Theorem 1 as stated in the paper (common lifetime `T`);
+  `theorem_1_general` allows type-specific lifetimes.
 -/
 
 set_option linter.unusedSectionVars false
@@ -91,9 +92,10 @@ theorem tendsto_log_wealth_div [IsProbabilityMeasure μ] (hz : IsMarkovChain μ 
   rw [hsum n]
   ring
 
-/-- **Theorem 1**: under (7) with `P(z*, z*) > 0`, (i) `a_n → ∞` almost surely, (ii) there is no
-stationary distribution, and (iii) `log a_n / n → ∑_z ϖ(z) log G(z) > 0` almost surely. -/
-theorem theorem_1 [IsProbabilityMeasure μ] (hz : IsMarkovChain μ ℱ E.P z)
+/-- Theorem 1 with type-specific lifetimes: under (7) with `P(z*, z*) > 0`, (i) `a_n → ∞` almost
+surely, (ii) there is no stationary distribution, and (iii) `log a_n / n → ∑_z ϖ(z) log G(z) > 0`
+almost surely, where `G(z) = R(z)^{T(z)}`. -/
+theorem theorem_1_general [IsProbabilityMeasure μ] (hz : IsMarkovChain μ ℱ E.P z)
     (ha₀m : Measurable[ℱ 0] a₀) (ha₀ : ∀ ω, 0 < a₀ ω) {zs : Z} (hdiag : 0 < E.P zs zs)
     (hL : (E.L zs).Lc < (E.L zs).Y) {ϖ : Z → ℝ} (hϖ : IsStationaryDist E.P ϖ) :
     (∀ᵐ ω ∂μ, Tendsto (fun n => E.wealth a₀ z n ω) atTop atTop) ∧
@@ -103,6 +105,22 @@ theorem theorem_1 [IsProbabilityMeasure μ] (hz : IsMarkovChain μ ℱ E.P z)
       0 < ∑ j, ϖ j * log (E.G j) :=
   ⟨hE.tendsto_wealth_ae hz ha₀m ha₀ hdiag hL, hE.not_isStationary hdiag hL,
     hE.tendsto_log_wealth_div hz ha₀m ha₀ hdiag hL hϖ, hE.rate_pos hϖ⟩
+
+/-- **Theorem 1.** Suppose all types have the same lifetime `T` and there is a type `z*` such that
+`P(z*, z*) > 0` and `Y(z*) > L(z*)` (7). Then `a_n → ∞` almost surely from every initial
+condition, and `(a_n, z_n)` has no stationary distribution. Moreover, letting `ϖ` be the
+stationary distribution of `(z_n)`, `log a_n / n → T ∑_z ϖ(z) log R(z) > 0` almost surely (8). -/
+theorem theorem_1 [IsProbabilityMeasure μ] {T : ℕ} (hT : ∀ z, (E.L z).T = T)
+    (hz : IsMarkovChain μ ℱ E.P z) (ha₀m : Measurable[ℱ 0] a₀) (ha₀ : ∀ ω, 0 < a₀ ω) {zs : Z}
+    (hdiag : 0 < E.P zs zs) (hL : (E.L zs).Lc < (E.L zs).Y) {ϖ : Z → ℝ}
+    (hϖ : IsStationaryDist E.P ϖ) :
+    (∀ᵐ ω ∂μ, Tendsto (fun n => E.wealth a₀ z n ω) atTop atTop) ∧
+      (∀ ν : Measure (ℝ × Z), ¬ E.IsStationary ν) ∧
+      (∀ᵐ ω ∂μ, Tendsto (fun n : ℕ => log (E.wealth a₀ z n ω) / n) atTop
+        (𝓝 (T * ∑ j, ϖ j * log (E.L j).R))) ∧
+      0 < T * ∑ j, ϖ j * log (E.L j).R := by
+  rw [← rate_eq_of_common_T hT ϖ]
+  exact hE.theorem_1_general hz ha₀m ha₀ hdiag hL hϖ
 
 end Assumptions
 

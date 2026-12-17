@@ -6,8 +6,9 @@ import BBL.Stationary
 Types `z_n` are random variables on a probability space `(Ω, μ)` with a filtration `ℱ`. The
 Markov property is stated as: for every `A ∈ ℱ_n` and `j ∈ Z`,
 `μ(A ∩ {z_{n+1} = j}) = ∫_A P(z_n, j) dμ` (`IsMarkovChain`), which is
-`Pr(z_{n+1} = j | ℱ_n) = P(z_n, j)`. Initial wealth `a_0` is any positive `ℱ_0`-measurable
-random variable, and `a_{n+1} = g(a_n, z_{n+1})` (`Economy.wealth`).
+`Pr(z_{n+1} = j | ℱ_n) = P(z_n, j)`. As in the paper, `a_n` is the bequest of generation `n`, which
+is the initial wealth of generation `n + 1`: `a_0` is any positive `ℱ_0`-measurable random
+variable, and `a_n = g(a_{n-1}, z_n)` (`Economy.wealth`).
 
 ## Main results
 
@@ -128,7 +129,7 @@ namespace Economy
 variable [Nonempty Z] {E : Economy Z}
 
 variable (E) in
-/-- The wealth process `a_0`, `a_{n+1} = g(a_n, z_{n+1})`. -/
+/-- Dynastic wealth: `a_n` is the bequest of generation `n`, with `a_n = g(a_{n-1}, z_n)`. -/
 def wealth (a₀ : Ω → ℝ) (z : ℕ → Ω → Z) : ℕ → Ω → ℝ
   | 0 => a₀
   | n + 1 => fun ω => E.g (wealth a₀ z n ω) (z (n + 1) ω)
@@ -193,7 +194,7 @@ lemma lintegral_mul_trans_iterate (hz : IsMarkovChain μ ℱ E.P z) (ha₀ : Mea
       Function.iterate_succ_apply]
 
 /-- **Theorem 1** (divergence): under (7) with `P(z*, z*) > 0`, `a_n → ∞` almost surely, from
-every positive `ℱ_0`-measurable initial wealth and every initial type. -/
+every positive `ℱ_0`-measurable `a_0` and every initial type. -/
 theorem tendsto_wealth_ae [IsProbabilityMeasure μ] (hz : IsMarkovChain μ ℱ E.P z)
     (ha₀m : Measurable[ℱ 0] a₀) (ha₀ : ∀ ω, 0 < a₀ ω) {zs : Z} (hdiag : 0 < E.P zs zs)
     (hL : (E.L zs).Lc < (E.L zs).Y) :

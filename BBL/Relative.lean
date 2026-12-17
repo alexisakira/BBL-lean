@@ -4,15 +4,19 @@ import BBL.Spectral
 /-!
 # Theorem 2: relative wealth
 
-Let `W_n = E[a_n]` be aggregate (mean) wealth, `x_n = a_n / W_n` relative wealth and
-`λ = ρ(P D)` with `D = diag(G)`. Under the conditions of Theorem 1, if `P` has positive diagonal
-entries, `G` is nonconstant and `E[a_0] < ∞`:
+Let `W_n = E[a_n]` be aggregate (mean) wealth, `x_n = a_n / W_n` relative wealth,
+`D = diag(R(z)^T)` and `λ = ρ(P D)`. `Economy.Assumptions.theorem_2` is Theorem 2 as stated in the
+paper: under the conditions of Theorem 1, if `P` has strictly positive diagonal entries, `R(z)` is
+nonconstant and `0 < E[a_0] < ∞`, then
 
-* `log W_n / n → log λ` (`tendsto_log_meanWealth_div`);
-* `log λ > ∑ ϖ log G = lim log a_n / n` (`sum_log_lt_log_specRad`, `tendsto_log_wealth_div`);
-* `x_n → 0` almost surely, although `E[x_n] = 1`;
-* for every `p ∈ (0, 1)`, the wealth share of the richest fraction `p` converges to one
-  (`tendsto_topShare`).
+* `lim log W_n / n = log λ > T ∑ ϖ log R = lim log a_n / n` almost surely (9);
+* `x_n → 0` almost surely, although `E[x_n] = 1` for every `n`;
+* for every `p ∈ (0, 1)`, the wealth share of the richest fraction `p` converges to one.
+
+The steps are `exists_pos_eigenvector_mul_diagonal` (`PDv = λv`), `sum_log_lt_log_specRad`
+(strict Jensen), `Assumptions.meanWealth_bounds` and `tendsto_log_div_of_bounds` (growth of
+`W_n`), and `tendsto_topShare`. `theorem_2_general` allows type-specific lifetimes `T(z)`, with
+`G(z) = R(z)^{T(z)}` in place of `R(z)^T`.
 
 The wealth share of the richest fraction `p` is `topShare μ x p`, the supremum of `E[x 1_B]` over
 events `B` of probability at most `p`; for an atomless distribution this is the usual
@@ -430,12 +434,12 @@ lemma G_ne_of_R_ne {T : ℕ} (hT : ∀ j, (E.L j).T = T) {i j : Z} (hR : (E.L i)
   simp only [G, LifeCycle.G, hT] at h
   exact hR ((pow_left_inj₀ (hE.life i).R_pos.le (hE.life j).R_pos.le hT0).1 h)
 
-/-- **Theorem 2.** Suppose the conditions of Theorem 1 hold, `P` has positive diagonal entries,
-`G` is nonconstant and `E[a_0] < ∞`. Let `λ = ρ(P D)`. Then (i) `log W_n / n → log λ`,
+/-- Theorem 2 with type-specific lifetimes: suppose the conditions of Theorem 1 hold, `P` has
+positive diagonal entries, `G(z) = R(z)^{T(z)}` is nonconstant and `E[a_0] < ∞`. Let `λ = ρ(P D)`. Then (i) `log W_n / n → log λ`,
 (ii) `log λ > ∑ ϖ log G`, (iii) `log a_n / n → ∑ ϖ log G` almost surely, (iv) `x_n → 0` almost
 surely, (v) `E[x_n] = 1` for every `n`, and (vi) for every `p ∈ (0, 1)` the wealth share of the
 richest fraction `p` converges to one. -/
-theorem theorem_2 [IsProbabilityMeasure μ] (hz : IsMarkovChain μ ℱ E.P z)
+theorem theorem_2_general [IsProbabilityMeasure μ] (hz : IsMarkovChain μ ℱ E.P z)
     (ha₀m : Measurable[ℱ 0] a₀) (ha₀ : ∀ ω, 0 < a₀ ω) (ha₀i : Integrable a₀ μ)
     (hdiag : ∀ i, 0 < E.P i i) {zs : Z} (hL : (E.L zs).Lc < (E.L zs).Y)
     (hnc : ∃ i j, E.G i ≠ E.G j) {ϖ : Z → ℝ} (hϖ : IsStationaryDist E.P ϖ) :
@@ -493,6 +497,32 @@ theorem theorem_2 [IsProbabilityMeasure μ] (hz : IsMarkovChain μ ℱ E.P z)
     (fun n => ((hE.measurable_wealth hz ha₀m n).mono (ℱ.le n) le_rfl).div_const _)
     (fun n => (hint n).div_const _) (fun n ω => (div_pos (hapos n ω) (hWpos n)).le) hx1
     hxlim hp
+
+/-- **Theorem 2.** Suppose all types have the same lifetime `T`, the conditions of Theorem 1 hold,
+`P` has strictly positive diagonal entries, and `R(z)` is nonconstant. Let
+`D = diag(R(z)^T)` and `λ = ρ(P D)`. If `0 < E[a_0] < ∞`, then
+`lim log W_n / n = log λ > T ∑_z ϖ(z) log R(z) = lim log a_n / n` almost surely (9).
+Consequently, `x_n → 0` almost surely, although `E[x_n] = 1` for every `n`. For every
+`p ∈ (0, 1)`, the wealth share of the richest fraction `p` of dynasties converges to one. -/
+theorem theorem_2 [IsProbabilityMeasure μ] {T : ℕ} (hT : ∀ z, (E.L z).T = T)
+    (hz : IsMarkovChain μ ℱ E.P z) (ha₀m : Measurable[ℱ 0] a₀) (ha₀ : ∀ ω, 0 < a₀ ω)
+    (ha₀i : Integrable a₀ μ) {zs : Z} (hL : (E.L zs).Lc < (E.L zs).Y)
+    (hdiag : ∀ i, 0 < E.P i i) (hR : ∃ i j, (E.L i).R ≠ (E.L j).R) {ϖ : Z → ℝ}
+    (hϖ : IsStationaryDist E.P ϖ) :
+    Tendsto (fun n : ℕ => log (E.meanWealth μ a₀ z n) / n) atTop
+        (𝓝 (log (specRad (E.P * diagonal fun z => (E.L z).R ^ T)))) ∧
+      T * ∑ j, ϖ j * log (E.L j).R < log (specRad (E.P * diagonal fun z => (E.L z).R ^ T)) ∧
+      (∀ᵐ ω ∂μ, Tendsto (fun n : ℕ => log (E.wealth a₀ z n ω) / n) atTop
+        (𝓝 (T * ∑ j, ϖ j * log (E.L j).R))) ∧
+      (∀ᵐ ω ∂μ, Tendsto (fun n => E.relWealth μ a₀ z n ω) atTop (𝓝 0)) ∧
+      (∀ n, ∫ ω, E.relWealth μ a₀ z n ω ∂μ = 1) ∧
+      ∀ p, 0 < p → p < 1 →
+        Tendsto (fun n => topShare μ (E.relWealth μ a₀ z n) p) atTop (𝓝 1) := by
+  have hD : (fun z => (E.L z).R ^ T) = E.G := funext fun z => by
+    simp only [G, LifeCycle.G, hT z]
+  obtain ⟨i, j, hij⟩ := hR
+  rw [hD, ← rate_eq_of_common_T hT ϖ]
+  exact hE.theorem_2_general hz ha₀m ha₀ ha₀i hdiag hL ⟨i, j, hE.G_ne_of_R_ne hT hij⟩ hϖ
 
 end Assumptions
 

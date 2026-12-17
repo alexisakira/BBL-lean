@@ -52,7 +52,7 @@ elab "#paper " label:str names:ident* : command => do
 #paper "thm:nonexistence (a_n → ∞ a.s.)" Economy.Assumptions.tendsto_wealth_ae
 #paper "thm:nonexistence (no stationary distribution)" Economy.Assumptions.exists_uniform_lower Economy.Assumptions.not_isStationary
 #paper "thm:nonexistence (eq:rate)" Economy.Assumptions.tendsto_log_wealth_div Economy.Assumptions.rate_pos Economy.rate_eq_of_common_T
-#paper "thm:nonexistence" Economy.Assumptions.theorem_1
+#paper "thm:nonexistence" Economy.Assumptions.theorem_1 Economy.Assumptions.theorem_1_general
 
 /-! Theorem 2 -/
 #paper "Perron–Frobenius (bubble-necessity-lean)" exists_pos_left_eigenvector norm_le_of_pos_left_eigenvector specRad_eq_of_pos_left_eigenvector
@@ -60,4 +60,4 @@ elab "#paper " label:str names:ident* : command => do
 #paper "thm:relative (log λ > Σ ϖ log G)" sum_log_lt_log_specRad Economy.Assumptions.G_ne_of_R_ne
 #paper "thm:relative (bounds on W_n)" Economy.Assumptions.meanWealth_bounds tendsto_log_div_of_bounds
 #paper "thm:relative (top shares)" tendsto_topShare
-#paper "thm:relative" Economy.Assumptions.theorem_2
+#paper "thm:relative" Economy.Assumptions.theorem_2 Economy.Assumptions.theorem_2_general

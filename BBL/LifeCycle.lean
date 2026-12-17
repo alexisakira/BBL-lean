@@ -4,14 +4,14 @@ import Mathlib
 # The life-cycle problem and the bounds on the bequest function (Lemma 2.1)
 
 An agent lives for `T` periods, earns the gross return `R` on wealth, and receives earnings
-`y_t`. Periods are indexed `t = 0, …, T - 1` here (period `t + 1` in the paper), so that
+`y_t`. As in the paper, ages are indexed `t = 0, …, T - 1`, so that
 
 * `a_0 = a`, `a_{t+1} = R a_t - d c_t + y_t`, and the bequest is `b = a_T`;
 * utility is `∑_{t < T} β^t u(c_t) + β^{T-1} A e(b)`, where `u` and `e` are CRRA with
   curvatures `σ` and `μ` (logarithmic when the curvature is one);
 * `q_t = d R^{T-1-t}`, `Y = ∑_{t<T} R^{T-1-t} y_t`, and
   `K = ∑_{t<T} q_t (A β^{T-1-t} q_t)^{-1/σ}`, which equals the paper's
-  `A^{-1/σ} ∑ β^{-(T-t)/σ} q_t^{1-1/σ}` (`K_eq`).
+  `A^{-1/σ} ∑ β^{-(T-1-t)/σ} q_t^{1-1/σ}` (`K_eq`).
 
 The timing parameter `d` can be any number with `0 < d ≤ R`, which covers the paper's `d = 1`
 and `d = R`.

@@ -18,11 +18,11 @@ Lean 4 (v4.35.0) + Mathlib (v4.35.0). "Done" means proved with no `sorry`, and
 | Theorem 1, `a_n → ∞` a.s. | `Economy.Assumptions.tendsto_wealth_ae` | Done |
 | Theorem 1, no stationary distribution | `Economy.Assumptions.not_isStationary` | Done |
 | Theorem 1, (8) | `Economy.Assumptions.tendsto_log_wealth_div`, `rate_pos`, `Economy.rate_eq_of_common_T` | Done |
-| Theorem 1 | `Economy.Assumptions.theorem_1` | Done |
+| Theorem 1 | `Economy.Assumptions.theorem_1` | Done (statement as in the paper, with a common `T`; `theorem_1_general` allows type-specific `T`) |
 | Stationary distribution of `P`, ergodic theorem | `IsStochastic.exists_stationaryDist`, `IsStationaryDist.unique`, `tendsto_birkhoff` | Done (not in Mathlib) |
 | Theorem 2, `log λ > ∑ ϖ log G` | `sum_log_lt_log_specRad` | Done |
 | Theorem 2, `log W_n / n → log λ` | `Economy.Assumptions.meanWealth_bounds`, `tendsto_log_div_of_bounds` | Done |
-| Theorem 2 | `Economy.Assumptions.theorem_2` | Done (`x_n → 0` a.s., `E[x_n] = 1`, top shares `→ 1`) |
+| Theorem 2 | `Economy.Assumptions.theorem_2` | Done (statement as in the paper, with a common `T`: `D = diag(R^T)`, `R` nonconstant; `theorem_2_general` allows type-specific `T`) |
 
 ## Hypotheses that the paper calls standard
 
@@ -39,15 +39,17 @@ These are the only assumptions beyond the paper's stated ones. They are fields o
 
 ## Modeling choices to confirm
 
-1. **Periods** are indexed `t = 0, …, T - 1` (period `t + 1` in the paper).
+1. **Notation** follows the paper: ages are `t = 0, …, T - 1`, the bequest is `a_T`, and `a_n`
+   is the bequest of generation `n` (the initial wealth of generation `n + 1`), with
+   `a_n = g(a_{n-1}, z_n)`.
 2. **Timing**: any `d` with `0 < d ≤ R`, which includes the paper's `d = 1` and `d = R`.
 3. **Types**: each type has its own life-cycle problem (`T`, `R`, `d`, `y`, `β`, `σ`, `μ`, `A`).
-   With a common `T`, (8) takes the paper's form `T ∑ ϖ log R` (`Economy.rate_eq_of_common_T`),
-   and `R` nonconstant implies `G = R^T` nonconstant (`Economy.Assumptions.G_ne_of_R_ne`).
-   Theorem 2 is stated with `G` nonconstant.
+   `theorem_1` and `theorem_2` assume a common lifetime `T`, as the paper does, and are stated
+   exactly as in the paper (`T ∑ ϖ log R`, `D = diag(R^T)`, `R` nonconstant). The `_general`
+   versions allow type-specific `T`, with `G(z) = R(z)^{T(z)}` in place of `R(z)^T`.
 4. **Probability space**: types `z_n` form a Markov chain with transition matrix `P` adapted to
-   a filtration `ℱ` on a probability space (`IsMarkovChain`); initial wealth `a_0 > 0` is
-   `ℱ_0`-measurable. So the initial type and wealth can have any joint distribution.
+   a filtration `ℱ` on a probability space (`IsMarkovChain`); `a_0 > 0` is
+   `ℱ_0`-measurable. So `z_0` and `a_0` can have any joint distribution.
 5. **Stationary distribution** of `(a_n, z_n)`: a probability measure on `ℝ × Z` with no mass on
    `a ≤ 0`, invariant under the transition operator `(T f)(a, z) = ∑_j P(z, j) f(g(a, j), j)`.
    Nonexistence is proved analytically: `π(U) = 0` (Lemma 2.2), and `T^M 1_U ≥ δ > 0` on

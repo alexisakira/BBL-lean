@@ -4,8 +4,9 @@ import BBL.Explosive
 # The economy and the explosive region (Lemma 2.2, pathwise part)
 
 Types live in a finite set `Z`. Each type `z` has its own life-cycle problem `L z` (the paper
-uses common `T, β, σ, μ, A`; nothing below needs that). The bequest function is `g a z`, and
-`P` is the transition matrix of types. Wealth follows `a_{n+1} = g(a_n, z_{n+1})`.
+uses common `T, β, σ, μ, A`; only the paper-form statements of Theorems 1 and 2 assume a common
+`T`). The bequest function is `g a z`, and `P` is the transition matrix of types. The bequest
+`a_n` of generation `n` follows `a_n = g(a_{n-1}, z_n)`.
 
 ## The standard part, taken as a hypothesis
 
@@ -15,8 +16,8 @@ measurable (the paper states that it is continuous).
 
 ## Main results
 
-* `Assumptions.explosive` (Lemma 2.2, first part): if `a_0 > M̄`, then `a_n` increases strictly
-  to infinity along every sequence of types.
+* `Assumptions.explosive` (Lemma 2.2, first part): if `a_0 > M̄`, then the sequence `{a_n}` is
+  strictly increasing and diverges to infinity for every realization of types `{z_n}`.
 * `Assumptions.exists_iterate_gt_Mbar`: if `Y(z*) > L(z*)`, then `h_{z*}^N(0) > M̄` for some `N`.
 * `Assumptions.eventually_lower`: `g(a, z) ≥ (1 - ε) G(z) a` for all large `a`, uniformly in `z`.
 -/
@@ -107,8 +108,8 @@ lemma hmin_le_g {a : ℝ} (ha : 0 < a) (z : Z) : hE.hmin a ≤ E.g a z :=
 lemma lt_g {a : ℝ} (ha : E.Mbar < a) (z : Z) : a < E.g a z :=
   lt_of_lt_of_le (hE.lt_hmin ha) (hE.hmin_le_g (lt_of_le_of_lt hE.Mbar_nonneg ha) z)
 
-/-- **Lemma 2.2** (first part). If `a_0 > M̄`, then `a_n` increases strictly to infinity along
-every sequence of types. -/
+/-- **Lemma 2.2** (first part). If `a_0 > M̄`, then the sequence `{a_n}` is strictly increasing
+and diverges to infinity for every realization of types `{z_n}`. -/
 theorem explosive {a : ℕ → ℝ} {zs : ℕ → Z} (hrec : ∀ n, a (n + 1) = E.g (a n) (zs (n + 1)))
     (h0 : E.Mbar < a 0) : StrictMono a ∧ Tendsto a atTop atTop := by
   obtain ⟨-, hiter⟩ := tendsto_iterate_atTop hE.hmin_continuous (x₀ := a 0)
