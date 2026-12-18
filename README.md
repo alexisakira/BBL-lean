@@ -41,7 +41,6 @@ assumption is spelled out in the Lean files, with comments that follow the paper
 | `BBL/Relative.lean` | Aggregate wealth `W_n`, relative wealth `x_n`, top shares; Theorem 2 |
 | `ROADMAP.md` | Status of every result, hypotheses, and modeling choices |
 | `BBL_comment_numbers.py` | Python script that reproduces every number quoted in the comment (needs only NumPy) |
-| `LICENSE` | Apache License 2.0 |
 | `PaperResults.lean` | Lists each result, in paper order, with the Lean theorems that prove it, and checks their axioms |
 | `.github/workflows/lean.yml` | CI: builds the project and runs `PaperResults.lean` on every push |
 | `CITATION.cff` | How to cite (GitHub's "Cite this repository" button) |
