@@ -5,7 +5,7 @@
 Machine-checked proofs, in [Lean 4](https://lean-lang.org/) and
 [Mathlib](https://github.com/leanprover-community/mathlib4), of the results in
 
-* Alexis Akira Toda, "The Estimated Benhabib–Bisin–Luo Model Has No Stationary Wealth Distribution",
+* Alexis Akira Toda, "[The Estimated Benhabib–Bisin–Luo Model Has No Stationary Wealth Distribution](https://arxiv.org/abs/2612.29086)",
   a comment on Jess Benhabib, Alberto Bisin, and Mi Luo, "[Wealth Distribution and Social Mobility in the
   US: A Quantitative Approach](https://doi.org/10.1257/aer.20151684)", *American Economic Review* (2019).
 
