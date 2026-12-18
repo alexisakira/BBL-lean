@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use these Lean proofs, please cite the paper below."
+title: 'Lean proofs for "The Estimated Benhabib–Bisin–Luo Model Has No Stationary Wealth Distribution"'
+type: software
+authors:
+  - family-names: Toda
+    given-names: "Alexis Akira"
+repository-code: "https://github.com/alexisakira/BBL-lean"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - economics
+preferred-citation:
+  type: unpublished
+  title: "The Estimated Benhabib–Bisin–Luo Model Has No Stationary Wealth Distribution"
+  authors:
+    - family-names: Toda
+      given-names: "Alexis Akira"
+  year: 2026
